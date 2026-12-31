@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Tập Word Form Online (Set 1 & Set 2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B365D',
+              dark: '#122440',
+              light: '#2A4F85',
+              soft: '#EEF3F9'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F4F7FA;
+      color: #1E293B;
+    }
+    .word-input {
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+    .word-input:focus {
+      outline: none;
+      border-color: #1B365D;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.15);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-navy text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-lg shrink-0">
+          WF
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">Luyện Tập Word Form Online (Set 1 & Set 2)</h1>
+          <p class="text-xs text-blue-100/90">Chuyển đổi từ loại • Chấm điểm tự động • Phân tích lỗi sai</p>
+        </div>
+      </div>
+
+      <div id="headerStudentInfo" class="hidden items-center gap-3 text-xs sm:text-sm bg-white/10 px-3 py-1.5 rounded-lg">
+        <div class="text-right">
+          <p class="font-semibold" id="headerName">Học sinh</p>
+          <p class="text-[11px] text-blue-100" id="headerClass"></p>
+        </div>
+        <button id="btnChangeStudent" class="ml-1 px-2.5 py-1 rounded-md bg-white/20 hover:bg-white/30 text-white text-xs font-medium transition cursor-pointer">
+          Đổi thông tin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. REGISTRATION SCREEN ==================== -->
+    <section id="screenRegister" class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <div class="bg-navy text-white px-6 sm:px-8 py-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-2">
+          Hệ thống luyện thi B1 – C2
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Đăng ký thông tin làm bài</h2>
+        <p class="text-sm text-blue-100 mt-1">
+          Nhập họ tên để hệ thống lưu kết quả, chấm điểm và đưa ra kết luận các nhóm câu bạn thường sai.
+        </p>
+      </div>
+
+      <form id="registerForm" class="p-6 sm:p-8 space-y-5">
+        <div id="regError" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-xl"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="inputName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Họ và tên <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="inputName"
+              placeholder="Ví dụ: Nguyễn Minh Anh"
+              required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/20 text-sm"
+            />
+          </div>
+          <div>
+            <label for="inputClass" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Lớp (tuỳ chọn)
+            </label>
+            <input
+              type="text"
+              id="inputClass"
+              placeholder="Ví dụ: 9A1 / 12A3"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/20 text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label for="selectSet" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Chọn bộ đề (Set)
+            </label>
+            <select
+              id="selectSet"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/20 text-sm font-medium"
+            >
+              <option value="set1">Set 1 – Cơ bản đến Chuyên sâu</option>
+              <option value="set2">Set 2 – Bộ từ mới nâng cao</option>
+              <option value="both">Cả 2 Set (Tổng hợp Set 1 & Set 2)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectPart" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Chọn phần luyện tập
+            </label>
+            <select
+              id="selectPart"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy/20 text-sm font-medium"
+            >
+              <option value="all">Tất cả các phần (Nhóm 1 – 4)</option>
+              <option value="1">Nhóm 1: Hậu tố Danh từ & Tính từ cơ bản</option>
+              <option value="2">Nhóm 2: Cặp tính từ (-ED/-ING, -ABLE/-IBLE, -IC/-ICAL)</option>
+              <option value="3">Nhóm 3: Tiền tố trái nghĩa & Bẫy ngữ nghĩa</option>
+              <option value="4">Nhóm 4: Danh từ trừu tượng & Từ học thuật C1–C2</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-navy-soft border border-blue-200/70 rounded-xl p-4 text-sm text-navy flex items-start gap-3">
+          <svg class="w-5 h-5 shrink-0 mt-0.5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div>
+            <p class="font-semibold">Quy tắc điền đáp án:</p>
+            <p class="text-slate-700 mt-0.5">
+              Hệ thống sẽ <strong>tự động chuyển thành CHỮ IN HOA (CAPITAL LETTERS)</strong> khi bạn gõ. Sau khi nhấn <em>"Chấm bài &amp; Xem giải thích"</em>, bạn sẽ xem được đáp án đúng, giải thích tiếng Việt và bảng phân tích nhóm lỗi sai.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-base shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>Bắt đầu làm bài</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== 2. QUIZ & RESULTS SCREEN ==================== -->
+    <section id="screenQuiz" class="hidden space-y-6">
+
+      <!-- Control Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 no-print">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="badgeSet" class="px-2.5 py-0.5 rounded-full bg-navy text-white text-xs font-bold">SET 1</span>
+            <span id="badgePart" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Tất cả các phần</span>
+            <span id="badgeCount" class="text-xs text-slate-500 font-medium"></span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 mt-2 inline-flex items-center gap-1.5">
+            <span>⚠️</span>
+            <span><strong>Vui lòng điền bằng CHỮ IN HOA (CAPITAL LETTERS)</strong> — hệ thống tự động in hoa khi bạn nhập.</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-2 rounded-xl">
+            Đã điền: <span id="answeredCount" class="text-navy font-bold">0</span>/<span id="totalCount">0</span>
+          </div>
+          <button id="btnSubmitTop" class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-dark text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            Chấm bài &amp; Xem giải thích
+          </button>
+          <button id="btnResetTop" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            Làm lại
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs for Quick Navigation -->
+      <div class="flex flex-wrap gap-2 no-print" id="partTabs">
+        <button data-tab="all" class="part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border">
+          Tất cả
+        </button>
+        <button data-tab="1" class="part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border">
+          Nhóm 1: Hậu tố cơ bản
+        </button>
+        <button data-tab="2" class="part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border">
+          Nhóm 2: Cặp tính từ
+        </button>
+        <button data-tab="3" class="part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border">
+          Nhóm 3: Tiền tố & Bẫy nghĩa
+        </button>
+        <button data-tab="4" class="part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border">
+          Nhóm 4: Học thuật C1–C2
+        </button>
+      </div>
+
+      <!-- Results & Error Pattern Summary Dashboard (shown after grading) -->
+      <div id="resultsDashboard" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden print-break-inside-avoid">
+        <div class="bg-navy text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">Báo cáo Kết quả &amp; Phân tích Lỗi sai</h2>
+            <p class="text-xs sm:text-sm text-blue-100 mt-0.5" id="reportMeta">Học sinh: —</p>
+            <p id="sheetStatus" class="text-xs font-semibold text-emerald-200 mt-1.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btnSubmitSheet" onclick="submitToSheet()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 text-xs sm:text-sm font-bold transition cursor-pointer">
+              Gửi Google Sheet
+            </button>
+            <button id="btnDownloadCsv" onclick="downloadPersonalCSV()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Tải CSV
+            </button>
+            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white text-navy hover:bg-blue-50 text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+              </svg>
+              In kết quả
+            </button>
+            <button id="btnResetReport" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Tổng điểm</p>
+              <p id="kpiScore" class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">0/0</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Độ chính xác</p>
+              <p id="kpiPercent" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0%</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Số câu đúng</p>
+              <p id="kpiCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Số câu sai / bỏ trống</p>
+              <p id="kpiWrong" class="text-2xl sm:text-3xl font-extrabold text-red-600 mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Accuracy Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+              <span>Tiến độ chính xác tổng thể</span>
+              <span id="accuracyLabel">0%</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="accuracyBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- 4 Group Breakdown -->
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navy mb-3">Thống kê lỗi sai theo 4 nhóm kiến thức</h3>
+            <div id="groupBreakdown" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- Automated Conclusion Box -->
+          <div id="conclusionBox" class="bg-navy-soft border-l-4 border-navy rounded-r-xl p-5 space-y-2">
+            <h3 class="text-base font-bold text-navy flex items-center gap-2">
+              <span>📌</span>
+              <span>Kết luận các nhóm câu bạn thường sai</span>
+            </h3>
+            <div id="conclusionContent" class="text-sm text-slate-700 leading-relaxed space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsList" class="space-y-4"></div>
+
+      <!-- Bottom Submit Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <p class="text-sm text-slate-600 text-center sm:text-left">
+          Hoàn thành xong hãy nhấn nút bên cạnh để chấm điểm và xem phân tích nhóm lỗi sai.
+        </p>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button id="btnResetBottom" class="flex-1 sm:flex-none px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            Làm lại
+          </button>
+          <button id="btnSubmitBottom" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm shadow-md transition cursor-pointer">
+            Chấm bài &amp; Xem giải thích
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+    Luyện Tập Word Form Online (Set 1 &amp; Set 2) • Thiết kế phục vụ học tập và ôn thi Tiếng Anh B1–C2
+  </footer>
+
+  <!-- Custom Modal / Toast instead of alert() -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-white text-sm px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA BANK (SET 1 & SET 2)
+    // =========================================================================
+    const GROUP_INFO = {
+      1: {
+        name: "Nhóm 1: Hậu tố Danh từ & Tính từ cơ bản",
+        short: "Hậu tố cơ bản",
+        tip: "Ôn lại vị trí từ loại trong câu: sau mạo từ (a/an/the) hoặc tính từ sở hữu (my/his/her) thường là danh từ (-tion, -ment, -ness, -ity, -ance/-ence); trước danh từ hoặc sau động từ nối (be/seem/become) thường là tính từ (-ful, -ous, -al, -ive, -ent)."
+      },
+      2: {
+        name: "Nhóm 2: Cặp tính từ dễ nhầm (-ED/-ING, -ABLE/-IBLE, -IC/-ICAL)",
+        short: "Cặp tính từ",
+        tip: "Chú ý phân biệt tính từ đuôi -ING (chỉ bản chất sự vật/sự việc) và -ED (chỉ cảm xúc của người); phân biệt cặp nghĩa như economic (thuộc kinh tế) vs economical (tiết kiệm), historic (quan trọng về lịch sử) vs historical (thuộc lịch sử), childish (ấu trĩ) vs childlike (ngây thơ như trẻ con)."
+      },
+      3: {
+        name: "Nhóm 3: Tiền tố trái nghĩa & Bẫy ngữ nghĩa",
+        short: "Tiền tố & Bẫy nghĩa",
+        tip: "Đọc kỹ ngữ cảnh toàn câu để phát hiện khi nào cần thêm tiền tố phủ định (un-, in-, im-, il-, ir-, dis-, mis-, under-). Đặc biệt lưu ý các từ dễ sai chính tả như maintenance, bankruptcy, withdrawal, consumption."
+      },
+      4: {
+        name: "Nhóm 4: Danh từ trừu tượng & Từ học thuật C1–C2",
+        short: "Học thuật C1–C2",
+        tip: "Lập sổ tay nhóm từ vựng trừu tượng C1–C2 theo họ từ (word family), ví dụ: proliferate -> proliferation, resilient -> resilience, vulnerable -> vulnerability, mitigate -> mitigation, diversify -> diversification."
+      }
+    };
+
+    const QUESTION_BANK = {
+      set1: [
+        { id: "S1-1", set: "set1", group: 1, num: 1, before: "The company has made a", after: "improvement in customer service this year.", root: "SIGNIFY", answer: "SIGNIFICANT", exp: "Trước danh từ 'improvement' cần một tính từ. Tính từ của SIGNIFY là SIGNIFICANT (đáng kể)." },
+        { id: "S1-2", set: "set1", group: 1, num: 2, before: "Her", after: "to the criticism was remarkably calm and mature.", root: "RESPOND", answer: "RESPONSE", exp: "Sau tính từ sở hữu 'Her' cần một danh từ. Danh từ của RESPOND là RESPONSE (phản hồi)." },
+        { id: "S1-3", set: "set1", group: 1, num: 3, before: "We need a more", after: "solution before the budget runs out.", root: "ECONOMY", answer: "ECONOMICAL", exp: "Trước danh từ 'solution' cần tính từ mang nghĩa 'tiết kiệm, ít tốn kém' -> ECONOMICAL (khác với 'economic' = thuộc kinh tế)." },
+        { id: "S1-4", set: "set1", group: 1, num: 4, before: "There is no", after: "to support his accusation.", root: "EVIDENT", answer: "EVIDENCE", exp: "Sau 'There is no' cần một danh từ. Danh từ của EVIDENT là EVIDENCE (bằng chứng)." },
+        { id: "S1-5", set: "set1", group: 1, num: 5, before: "Regular exercise is", after: "to both physical and mental health.", root: "BENEFIT", answer: "BENEFICIAL", exp: "Sau động từ 'is' cần tính từ theo cấu trúc 'be beneficial to' (có lợi cho)." },
+        { id: "S1-6", set: "set1", group: 1, num: 6, before: "The", after: "of the report surprised everyone on the board.", root: "CONCLUDE", answer: "CONCLUSION", exp: "Sau mạo từ 'The' và trước 'of' cần một danh từ -> CONCLUSION (kết luận)." },
+        { id: "S1-7", set: "set1", group: 1, num: 7, before: "Children should be taught to behave", after: "toward elders.", root: "RESPECT", answer: "RESPECTFULLY", exp: "Bổ nghĩa cho động từ 'behave' cần trạng từ mang nghĩa 'một cách lễ phép, kính trọng' -> RESPECTFULLY." },
+        { id: "S1-8", set: "set1", group: 1, num: 8, before: "His", after: "at the conference caught the press off guard.", root: "APPEAR", answer: "APPEARANCE", exp: "Sau tính từ sở hữu 'His' cần danh từ -> APPEARANCE (sự xuất hiện)." },
+        { id: "S1-9", set: "set1", group: 1, num: 9, before: "The new policy is aimed at", after: "local manufacturing.", root: "STRONG", answer: "STRENGTHENING", exp: "Sau giới từ 'at' cần danh động từ (V-ing) của động từ 'strengthen' -> STRENGTHENING (củng cố, tăng cường)." },
+        { id: "S1-10", set: "set1", group: 1, num: 10, before: "It is", after: "to finish all 200 items in five minutes without rushing.", root: "POSSIBLE", answer: "IMPOSSIBLE", exp: "Ngữ cảnh hoàn thành 200 câu trong 5 phút là không thể -> thêm tiền tố phủ định IM- thành IMPOSSIBLE." },
+        { id: "S1-11", set: "set1", group: 1, num: 11, before: "She showed great", after: "when assigned the lead role.", root: "ENTHUSIAST", answer: "ENTHUSIASM", exp: "Sau tính từ 'great' cần danh từ chỉ sự nhiệt tình -> ENTHUSIASM (chú ý: 'enthusiast' là người đam mê)." },
+        { id: "S1-12", set: "set1", group: 1, num: 12, before: "Pollution has become a", after: "to marine ecosystems.", root: "THREATEN", answer: "THREAT", exp: "Sau mạo từ 'a' cần một danh từ -> THREAT (mối đe dọa)." },
+        { id: "S1-15", set: "set1", group: 1, num: 15, before: "Public", after: "of cyber scams has risen sharply.", root: "AWARE", answer: "AWARENESS", exp: "Sau tính từ 'Public' cần danh từ -> AWARENESS (nhận thức)." },
+        { id: "S1-16", set: "set1", group: 1, num: 16, before: "The", after: "rate in the region dropped by 1.2% last quarter.", root: "EMPLOY", answer: "UNEMPLOYMENT", exp: "Cụm từ cố định 'unemployment rate' (tỷ lệ thất nghiệp) -> UNEMPLOYMENT." },
+        { id: "S1-18", set: "set1", group: 1, num: 18, before: "We must take", after: "measures against seasonal flu.", root: "PREVENT", answer: "PREVENTIVE", exp: "Trước danh từ 'measures' cần tính từ -> PREVENTIVE (mang tính phòng ngừa)." },
+        { id: "S1-19", set: "set1", group: 1, num: 19, before: "Her", after: "to resign came as a shock to the team.", root: "DECIDE", answer: "DECISION", exp: "Sau 'Her' cần danh từ -> DECISION (quyết định)." },
+        { id: "S1-22", set: "set1", group: 1, num: 22, before: "Lack of sleep can", after: "your immune system.", root: "WEAK", answer: "WEAKEN", exp: "Sau động từ khuyết thiếu 'can' cần động từ nguyên mẫu -> WEAKEN (làm suy yếu)." },
+        { id: "S1-25", set: "set1", group: 1, num: 25, before: "His", after: "from his parents began when he entered university.", root: "INDEPENDENT", answer: "INDEPENDENCE", exp: "Sau 'His' cần danh từ -> INDEPENDENCE (sự tự lập, độc lập)." },
+        { id: "S1-33", set: "set1", group: 1, num: 33, before: "The students worked", after: "to meet the deadline.", root: "INDUSTRY", answer: "INDUSTRIOUSLY", exp: "Bổ nghĩa cho động từ 'worked' cần trạng từ mang nghĩa 'chăm chỉ, cần cù' -> INDUSTRIOUSLY." },
+        { id: "S1-35", set: "set1", group: 1, num: 35, before: "His remarks were completely", after: "to the agenda.", root: "RELEVANT", answer: "IRRELEVANT", exp: "Ngữ cảnh câu nhấn mạnh sự không liên quan -> thêm tiền tố IR- trước từ bắt đầu bằng 'r' -> IRRELEVANT." },
+
+        { id: "S1-51", set: "set1", group: 2, num: 51, before: "The documentary was so", after: "that several viewers cried.", root: "MOVE", answer: "MOVING", exp: "Tính từ chỉ tính chất của bộ phim (làm người xem xúc động) dùng đuôi -ING -> MOVING." },
+        { id: "S1-52", set: "set1", group: 2, num: 52, before: "Are you", after: "in joining the debate club?", root: "INTEREST", answer: "INTERESTED", exp: "Tính từ chỉ cảm xúc/sự quan tâm của người (be interested in) dùng đuôi -ED -> INTERESTED." },
+        { id: "S1-53", set: "set1", group: 2, num: 53, before: "His argument sounds", after: ", though the data is incomplete.", root: "LOGIC", answer: "LOGICAL", exp: "Sau động từ nối 'sounds' cần tính từ -> LOGICAL (hợp lý, có logic)." },
+        { id: "S1-54", set: "set1", group: 2, num: 54, before: "We are looking for a", after: "assistant who can work independently.", root: "RELY", answer: "RELIABLE", exp: "Trước danh từ 'assistant' cần tính từ -> RELIABLE (đáng tin cậy)." },
+        { id: "S1-55", set: "set1", group: 2, num: 55, before: "It was a", after: "launch; the app crashed in ten minutes.", root: "DISASTER", answer: "DISASTROUS", exp: "Trước danh từ 'launch' cần tính từ -> DISASTROUS (thảm hại; chú ý bỏ chữ 'e' trước -ous)." },
+        { id: "S1-58", set: "set1", group: 2, num: 58, before: "This medicine is", after: "without a prescription in some countries.", root: "ACCESS", answer: "ACCESSIBLE", exp: "Sau 'is' cần tính từ đuôi -IBLE -> ACCESSIBLE (có thể tiếp cận/mua được)." },
+        { id: "S1-62", set: "set1", group: 2, num: 62, before: "His", after: "use of words made the speech unforgettable.", root: "ECONOMY", answer: "ECONOMICAL", exp: "Nghĩa 'tiết kiệm, súc tích trong dùng từ' -> ECONOMICAL (không dùng 'economic')." },
+        { id: "S1-65", set: "set1", group: 2, num: 65, before: "Her tone was", after: ", not supportive.", root: "CRITIC", answer: "CRITICAL", exp: "Sau 'was' cần tính từ mang nghĩa 'chỉ trích, phê phán' -> CRITICAL." },
+        { id: "S1-69", set: "set1", group: 2, num: 69, before: "His behavior was", after: "and immature.", root: "CHILD", answer: "CHILDISH", exp: "Đi với 'immature' (chưa trưởng thành) mang nghĩa tiêu cực -> CHILDISH (ấu trĩ, trẻ con)." },
+        { id: "S1-73", set: "set1", group: 2, num: 73, before: "This is a", after: "landmark in the city center.", root: "HISTORY", answer: "HISTORIC", exp: "Địa danh quan trọng, có ý nghĩa lịch sử dùng HISTORIC (khác với 'historical' = thuộc về/liên quan tới lịch sử)." },
+        { id: "S1-75", set: "set1", group: 2, num: 75, before: "The new guidelines are", after: "to all full-time staff.", root: "APPLY", answer: "APPLICABLE", exp: "Cấu trúc 'be applicable to' (có thể áp dụng cho) -> APPLICABLE." },
+        { id: "S1-82", set: "set1", group: 2, num: 82, before: "Is the tap water", after: "in this district?", root: "DRINK", answer: "DRINKABLE", exp: "Sau 'water' cần tính từ chỉ có thể uống được -> DRINKABLE." },
+        { id: "S1-83", set: "set1", group: 2, num: 83, before: "The findings are", after: "among linguists.", root: "CONTROVERSY", answer: "CONTROVERSIAL", exp: "Sau 'are' cần tính từ -> CONTROVERSIAL (gây tranh cãi)." },
+        { id: "S1-90", set: "set1", group: 2, num: 90, before: "She remained", after: "by the harsh rumors.", root: "AFFECT", answer: "UNAFFECTED", exp: "Nghĩa 'vẫn không bị ảnh hưởng' -> dùng tiền tố phủ định UN- -> UNAFFECTED." },
+        { id: "S1-94", set: "set1", group: 2, num: 94, before: "His", after: "grew when the files went missing.", root: "SUSPECT", answer: "SUSPICION", exp: "Sau 'His' cần danh từ chỉ sự nghi ngờ -> SUSPICION (không phải 'suspect' = nghi phạm)." },
+
+        { id: "S1-101", set: "set1", group: 3, num: 101, before: "His", after: "of the repair cost was off by half.", root: "ESTIMATE", answer: "ESTIMATE", exp: "Danh từ đếm được của động từ 'estimate' vẫn giữ nguyên là ESTIMATE (bản ước tính)." },
+        { id: "S1-102", set: "set1", group: 3, num: 102, before: "The diplomat's", after: "prevented a border clash.", root: "INTERVENE", answer: "INTERVENTION", exp: "Sau sở hữu cách cần danh từ -> INTERVENTION (sự can thiệp)." },
+        { id: "S1-103", set: "set1", group: 3, num: 103, before: "Don't", after: "your opponent; she's won three titles.", root: "RATE", answer: "UNDERESTIMATE", exp: "Ngữ cảnh 'cô ấy đã thắng 3 danh hiệu' nên đừng đánh giá thấp đối thủ -> UNDERESTIMATE." },
+        { id: "S1-104", set: "set1", group: 3, num: 104, before: "The witness gave a", after: "account of the crash.", root: "CONTRADICT", answer: "CONTRADICTORY", exp: "Trước danh từ 'account' cần tính từ mang nghĩa 'mâu thuẫn' -> CONTRADICTORY." },
+        { id: "S1-105", set: "set1", group: 3, num: 105, before: "We cannot tolerate such", after: "behavior in class.", root: "RESPECT", answer: "DISRESPECTFUL", exp: "Không thể chấp nhận hành vi 'vô lễ, thiếu tôn trọng' -> DISRESPECTFUL." },
+        { id: "S1-106", set: "set1", group: 3, num: 106, before: "The company faces", after: "unless sales recover.", root: "BANKRUPT", answer: "BANKRUPTCY", exp: "Sau động từ 'faces' cần danh từ -> BANKRUPTCY (sự phá sản)." },
+        { id: "S1-108", set: "set1", group: 3, num: 108, before: "The medication has several", after: "side effects.", root: "DESIRE", answer: "UNDESIRABLE", exp: "Tác dụng phụ không mong muốn -> UNDESIRABLE." },
+        { id: "S1-109", set: "set1", group: 3, num: 109, before: "He was", after: "for the post due to a lack of certification.", root: "QUALIFY", answer: "DISQUALIFIED", exp: "Do thiếu chứng chỉ nên anh ta bị loại/không đủ tư cách -> DISQUALIFIED." },
+        { id: "S1-110", set: "set1", group: 3, num: 110, before: "The", after: "of old servers costs more than replacing them.", root: "MAINTAIN", answer: "MAINTENANCE", exp: "Danh từ của MAINTAIN là MAINTENANCE (chú ý chính tả: -ten-, không phải -tain-)." },
+        { id: "S1-112", set: "set1", group: 3, num: 112, before: "The policy proved", after: "in curbing inflation.", root: "EFFECT", answer: "INEFFECTIVE", exp: "Tính từ phủ định mang nghĩa 'không hiệu quả' -> INEFFECTIVE." },
+        { id: "S1-113", set: "set1", group: 3, num: 113, before: "His", after: "statements caused panic among investors.", root: "LEAD", answer: "MISLEADING", exp: "Những phát ngôn 'gây hiểu lầm' khiến nhà đầu tư hoảng loạn -> MISLEADING." },
+        { id: "S1-120", set: "set1", group: 3, num: 120, before: "It is", after: "to publish private emails without consent.", root: "ETHICS", answer: "UNETHICAL", exp: "Đăng email riêng tư khi chưa được phép là 'vô đạo đức' -> UNETHICAL." },
+
+        { id: "S1-151", set: "set1", group: 4, num: 151, before: "The", after: "of misinformation threatens public trust.", root: "PROLIFERATE", answer: "PROLIFERATION", exp: "Sau 'The' và trước 'of' cần danh từ -> PROLIFERATION (sự lan rộng nhanh chóng)." },
+        { id: "S1-152", set: "set1", group: 4, num: 152, before: "His", after: "after the early lead proved fatal.", root: "COMPLACENT", answer: "COMPLACENCY", exp: "Sau 'His' cần danh từ -> COMPLACENCY (sự tự mãn, chủ quan)." },
+        { id: "S1-155", set: "set1", group: 4, num: 155, before: "Her", after: "persuaded even the most skeptical jurors.", root: "ELOQUENT", answer: "ELOQUENCE", exp: "Sau 'Her' cần danh từ -> ELOQUENCE (tài hùng biện)." },
+        { id: "S1-156", set: "set1", group: 4, num: 156, before: "The", after: "of legacy hardware forces upgrades.", root: "OBSOLESCE", answer: "OBSOLESCENCE", exp: "Sau 'The' cần danh từ -> OBSOLESCENCE (sự lỗi thời)." },
+        { id: "S1-157", set: "set1", group: 4, num: 157, before: "They questioned the", after: "of the election results.", root: "LEGITIMATE", answer: "LEGITIMACY", exp: "Sau 'the' cần danh từ -> LEGITIMACY (tính hợp pháp/chính đáng)." },
+        { id: "S1-159", set: "set1", group: 4, num: 159, before: "The", after: "of the school to the park is a selling point.", root: "PROXIMATE", answer: "PROXIMITY", exp: "Sau 'The' cần danh từ -> PROXIMITY (sự gần gũi về khoảng cách)." },
+        { id: "S1-161", set: "set1", group: 4, num: 161, before: "The", after: "of flood risks requires wetland restoration.", root: "MITIGATE", answer: "MITIGATION", exp: "Sau 'The' cần danh từ -> MITIGATION (sự giảm thiểu)." },
+        { id: "S1-172", set: "set1", group: 4, num: 172, before: "Rapid", after: "has strained municipal utilities.", root: "URBANIZE", answer: "URBANIZATION", exp: "Sau tính từ 'Rapid' cần danh từ -> URBANIZATION (sự đô thị hóa)." },
+        { id: "S1-173", set: "set1", group: 4, num: 173, before: "The", after: "of coastal towns is rising.", root: "VULNERABLE", answer: "VULNERABILITY", exp: "Sau 'The' cần danh từ -> VULNERABILITY (tính dễ bị tổn thương)." },
+        { id: "S1-174", set: "set1", group: 4, num: 174, before: "Her", after: "after the layoff inspired her peers.", root: "RESILIENT", answer: "RESILIENCE", exp: "Sau 'Her' cần danh từ -> RESILIENCE (khả năng phục hồi, kiên cường)." },
+        { id: "S1-178", set: "set1", group: 4, num: 178, before: "We seek an", after: "distribution of funding.", root: "EQUITY", answer: "EQUITABLE", exp: "Trước danh từ 'distribution' cần tính từ -> EQUITABLE (công bằng, hợp lý)." },
+        { id: "S1-180", set: "set1", group: 4, num: 180, before: "Her", after: "paid off when the grant was approved.", root: "TENACIOUS", answer: "TENACITY", exp: "Sau 'Her' cần danh từ -> TENACITY (sự kiên trì, bền bỉ)." }
+      ],
+
+      set2: [
+        { id: "S2-1", set: "set2", group: 1, num: 1, before: "The sudden", after: "of the storm disrupted all flights.", root: "ARRIVE", answer: "ARRIVAL", exp: "Sau tính từ 'sudden' cần danh từ -> ARRIVAL (sự ập đến/xuất hiện)." },
+        { id: "S2-2", set: "set2", group: 1, num: 2, before: "She made a very", after: "donation to the animal shelter.", root: "GENERATE", answer: "GENEROUS", exp: "Trước danh từ 'donation' cần tính từ mang nghĩa 'hào phóng' -> GENEROUS." },
+        { id: "S2-3", set: "set2", group: 1, num: 3, before: "We should check the", after: "of the survey data before publishing.", root: "ACCURATE", answer: "ACCURACY", exp: "Sau 'the' cần danh từ -> ACCURACY (độ chính xác)." },
+        { id: "S2-4", set: "set2", group: 1, num: 4, before: "His", after: "for being late sounded completely fabricated.", root: "EXPLAIN", answer: "EXPLANATION", exp: "Sau 'His' cần danh từ -> EXPLANATION (lời giải thích; bỏ chữ 'i' so với explain)." },
+        { id: "S2-6", set: "set2", group: 1, num: 6, before: "Good", after: "is the key to passing the speaking test.", root: "PREPARE", answer: "PREPARATION", exp: "Sau tính từ 'Good' cần danh từ -> PREPARATION (sự chuẩn bị)." },
+        { id: "S2-9", set: "set2", group: 1, num: 9, before: "The coach wants to", after: "the squad's defensive skills.", root: "DEEP", answer: "DEEPEN", exp: "Sau 'to' cần động từ nguyên mẫu -> DEEPEN (nâng cao, làm sâu sắc thêm)." },
+        { id: "S2-10", set: "set2", group: 1, num: 10, before: "It is", after: "to drive without a valid license.", root: "LEGAL", answer: "ILLEGAL", exp: "Lái xe không có bằng là 'bất hợp pháp' -> thêm tiền tố IL- -> ILLEGAL." },
+        { id: "S2-14", set: "set2", group: 1, num: 14, before: "We need a", after: "budget plan for the upcoming trip.", root: "SENSE", answer: "SENSIBLE", exp: "Kế hoạch ngân sách 'hợp lý, thực tế' -> SENSIBLE (khác với 'sensitive' = nhạy cảm)." },
+        { id: "S2-15", set: "set2", group: 1, num: 15, before: "Customer", after: "has improved since the redesign.", root: "SATISFY", answer: "SATISFACTION", exp: "Cụm danh từ 'customer satisfaction' (sự hài lòng của khách hàng)." },
+        { id: "S2-18", set: "set2", group: 1, num: 18, before: "Teachers play a", after: "role in shaping young minds.", root: "DECIDE", answer: "DECISIVE", exp: "Trước danh từ 'role' cần tính từ -> DECISIVE (vai trò mang tính quyết định)." },
+        { id: "S2-19", set: "set2", group: 1, num: 19, before: "His", after: "of university surprised his relatives.", root: "CHOOSE", answer: "CHOICE", exp: "Sau 'His' cần danh từ của CHOOSE -> CHOICE (sự lựa chọn)." },
+        { id: "S2-21", set: "set2", group: 1, num: 21, before: "Are these mushrooms", after: "or poisonous?", root: "EAT", answer: "EDIBLE", exp: "Nấm 'ăn được' (an toàn để ăn) dùng tính từ học thuật EDIBLE." },
+        { id: "S2-30", set: "set2", group: 1, num: 30, before: "We owe them a debt of", after: "for their support.", root: "GRATEFUL", answer: "GRATITUDE", exp: "Cụm cố định 'a debt of gratitude' (món nợ ân tình, lòng biết ơn)." },
+        { id: "S2-32", set: "set2", group: 1, num: 32, before: "It was", after: "to leave the campfire unattended.", root: "RESPONSIBLE", answer: "IRRESPONSIBLE", exp: "Để lửa trại không ai trông là 'vô trách nhiệm' -> IRRESPONSIBLE." },
+        { id: "S2-35", set: "set2", group: 1, num: 35, before: "His comments were", after: "for a formal ceremony.", root: "APPROPRIATE", answer: "INAPPROPRIATE", exp: "Bình luận 'không phù hợp' với buổi lễ trang trọng -> INAPPROPRIATE." },
+
+        { id: "S2-51", set: "set2", group: 2, num: 51, before: "It was a", after: "flight through heavy turbulence.", root: "TERRIFY", answer: "TERRIFYING", exp: "Chuyến bay gây cảm giác kinh hãi -> dùng đuôi -ING -> TERRIFYING." },
+        { id: "S2-52", set: "set2", group: 2, num: 52, before: "We were", after: "by the ancient pottery collection.", root: "FASCINATE", answer: "FASCINATED", exp: "Chỉ cảm xúc của người ('We') bị mê hoặc -> dùng đuôi -ED -> FASCINATED." },
+        { id: "S2-57", set: "set2", group: 2, num: 57, before: "The long delay was extremely", after: "for passengers.", root: "FRUSTRATE", answer: "FRUSTRATING", exp: "Việc trì hoãn gây bực bội cho hành khách -> dùng đuôi -ING -> FRUSTRATING." },
+        { id: "S2-65", set: "set2", group: 2, num: 65, before: "The", after: "climate made trade deals difficult.", root: "POLITICS", answer: "POLITICAL", exp: "Trước danh từ 'climate' cần tính từ -> POLITICAL (thuộc về chính trị)." },
+        { id: "S2-67", set: "set2", group: 2, num: 67, before: "The old wooden bridge looked", after: "in the wind.", root: "STABLE", answer: "UNSTABLE", exp: "Cây cầu gỗ cũ trông 'không vững chắc' trong gió -> UNSTABLE." },
+        { id: "S2-69", set: "set2", group: 2, num: 69, before: "Their", after: "curiosity made the museum tour fun.", root: "CHILD", answer: "CHILDLIKE", exp: "Nghĩa tích cực 'tò mò ngây thơ như trẻ con' -> CHILDLIKE (khác với 'childish' = ấu trĩ)." },
+        { id: "S2-71", set: "set2", group: 2, num: 71, before: "Are these glass jars", after: "in your city?", root: "RECYCLE", answer: "RECYCLABLE", exp: "Có thể tái chế được -> RECYCLABLE." },
+        { id: "S2-73", set: "set2", group: 2, num: 73, before: "She specializes in", after: "history and trade routes.", root: "ECONOMY", answer: "ECONOMIC", exp: "Lịch sử 'thuộc về kinh tế' -> ECONOMIC (khác với 'economical' = tiết kiệm)." },
+        { id: "S2-81", set: "set2", group: 2, num: 81, before: "Be", after: "of neighbors who work night shifts.", root: "CONSIDER", answer: "CONSIDERATE", exp: "Cấu trúc 'be considerate of' (ân cần, biết nghĩ cho người khác) -> CONSIDERATE." },
+        { id: "S2-84", set: "set2", group: 2, num: 84, before: "He arrived at an", after: "time during our exam.", root: "CONVENIENT", answer: "INCONVENIENT", exp: "Đến vào lúc đang thi là thời điểm 'bất tiện' -> INCONVENIENT." },
+        { id: "S2-86", set: "set2", group: 2, num: 86, before: "She offered a", after: "argument for electric buses.", root: "PERSUADE", answer: "PERSUASIVE", exp: "Trước danh từ 'argument' cần tính từ -> PERSUASIVE (có tính thuyết phục)." },
+        { id: "S2-89", set: "set2", group: 2, num: 89, before: "Is that ticket", after: "to another passenger?", root: "TRANSFER", answer: "TRANSFERABLE", exp: "Có thể chuyển nhượng cho người khác -> TRANSFERABLE." },
+
+        { id: "S2-101", set: "set2", group: 3, num: 101, before: "The cashier gave me an", after: "total, so I checked the receipt.", root: "ACCURATE", answer: "INACCURATE", exp: "Phải kiểm tra lại hóa đơn vì tổng tiền 'không chính xác' -> INACCURATE." },
+        { id: "S2-102", set: "set2", group: 3, num: 102, before: "His", after: "from the race shocked the spectators.", root: "WITHDRAW", answer: "WITHDRAWAL", exp: "Sau 'His' cần danh từ của WITHDRAW -> WITHDRAWAL (sự rút lui)." },
+        { id: "S2-103", set: "set2", group: 3, num: 103, before: "Do not", after: "the difficulty of the C1 reading paper.", root: "ESTIMATE", answer: "UNDERESTIMATE", exp: "Đừng 'đánh giá thấp' độ khó của bài đọc C1 -> UNDERESTIMATE." },
+        { id: "S2-104", set: "set2", group: 3, num: 104, before: "The report contained several", after: "statistics.", root: "LEAD", answer: "MISLEADING", exp: "Số liệu 'gây hiểu lầm' -> MISLEADING." },
+        { id: "S2-105", set: "set2", group: 3, num: 105, before: "Such", after: "behavior violates the school code.", root: "HONEST", answer: "DISHONEST", exp: "Vi phạm nội quy trường là hành vi 'không trung thực' -> DISHONEST." },
+        { id: "S2-106", set: "set2", group: 3, num: 106, before: "The merger prevented the airline's", after: ".", root: "SOLVENT", answer: "INSOLVENCY", exp: "Vụ sáp nhập ngăn hãng hàng không rơi vào 'tình trạng mất khả năng thanh toán' -> INSOLVENCY." },
+        { id: "S2-108", set: "set2", group: 3, num: 108, before: "Noise pollution is an", after: "part of busy city life.", root: "AVOID", answer: "UNAVOIDABLE", exp: "Ô nhiễm tiếng ồn là phần 'không thể tránh khỏi' -> UNAVOIDABLE." },
+        { id: "S2-110", set: "set2", group: 3, num: 110, before: "The", after: "of safety signs led to a minor injury.", root: "IGNORE", answer: "IGNORANCE", exp: "Sau 'The' cần danh từ -> IGNORANCE (sự phớt lờ / thiếu hiểu biết)." },
+        { id: "S2-114", set: "set2", group: 3, num: 114, before: "We need an", after: "judge to review the entries.", root: "PARTIAL", answer: "IMPARTIAL", exp: "Giám khảo cần phải 'công tâm, không thiên vị' -> IMPARTIAL." },
+        { id: "S2-120", set: "set2", group: 3, num: 120, before: "It is", after: "to commute three hours every day.", root: "PRACTICE", answer: "IMPRACTICAL", exp: "Đi lại 3 tiếng mỗi ngày là 'không thực tế' -> IMPRACTICAL." },
+        { id: "S2-124", set: "set2", group: 3, num: 124, before: "Her", after: "is admired by every colleague.", root: "PUNCTUAL", answer: "PUNCTUALITY", exp: "Sau 'Her' cần danh từ -> PUNCTUALITY (tính đúng giờ)." },
+        { id: "S2-128", set: "set2", group: 3, num: 128, before: "The", after: "of bottled water dropped sharply.", root: "CONSUME", answer: "CONSUMPTION", exp: "Sau 'The' cần danh từ -> CONSUMPTION (lượng tiêu thụ)." },
+
+        { id: "S2-151", set: "set2", group: 4, num: 151, before: "The", after: "of traffic congestion requires better transit.", root: "ALLEVIATE", answer: "ALLEVIATION", exp: "Sau 'The' cần danh từ -> ALLEVIATION (sự giảm nhẹ)." },
+        { id: "S2-152", set: "set2", group: 4, num: 152, before: "His", after: "toward newcomers set a warm tone.", root: "BENEVOLENT", answer: "BENEVOLENCE", exp: "Sau 'His' cần danh từ -> BENEVOLENCE (lòng nhân từ, tốt bụng)." },
+        { id: "S2-153", set: "set2", group: 4, num: 153, before: "The", after: "of the painting was verified by experts.", root: "AUTHENTIC", answer: "AUTHENTICITY", exp: "Sau 'The' cần danh từ -> AUTHENTICITY (tính xác thực)." },
+        { id: "S2-154", set: "set2", group: 4, num: 154, before: "We saw a clear", after: "in the two research trends.", root: "DIVERGE", answer: "DIVERGENCE", exp: "Sau tính từ 'clear' cần danh từ -> DIVERGENCE (sự phân kỳ/khác biệt)." },
+        { id: "S2-155", set: "set2", group: 4, num: 155, before: "Her", after: "made the policy brief easy to read.", root: "CONCISE", answer: "CONCISENESS", exp: "Sau 'Her' cần danh từ -> CONCISENESS (sự súc tích, ngắn gọn)." },
+        { id: "S2-156", set: "set2", group: 4, num: 156, before: "The", after: "of the partnership ended peacefully.", root: "DISSOLVE", answer: "DISSOLUTION", exp: "Sau 'The' cần danh từ -> DISSOLUTION (sự giải thể)." },
+        { id: "S2-157", set: "set2", group: 4, num: 157, before: "They doubted the", after: "of the review board.", root: "IMPARTIAL", answer: "IMPARTIALITY", exp: "Sau 'the' cần danh từ -> IMPARTIALITY (tính công tâm, không thiên vị)." },
+        { id: "S2-160", set: "set2", group: 4, num: 160, before: "Such", after: "helped the startup survive its first year.", root: "FRUGAL", answer: "FRUGALITY", exp: "Sau 'Such' cần danh từ -> FRUGALITY (tính tiết kiệm)." },
+        { id: "S2-161", set: "set2", group: 4, num: 161, before: "The", after: "of the disease took decades of work.", root: "ERADICATE", answer: "ERADICATION", exp: "Sau 'The' cần danh từ -> ERADICATION (sự xóa sổ, diệt trừ)." },
+        { id: "S2-171", set: "set2", group: 4, num: 171, before: "The", after: "of the tunnel project is under review.", root: "FEASIBLE", answer: "FEASIBILITY", exp: "Sau 'The' cần danh từ -> FEASIBILITY (tính khả thi)." },
+        { id: "S2-172", set: "set2", group: 4, num: 172, before: "Widespread", after: "accelerates soil erosion.", root: "DEFOREST", answer: "DEFORESTATION", exp: "Sau tính từ 'Widespread' cần danh từ -> DEFORESTATION (nạn phá rừng)." },
+        { id: "S2-173", set: "set2", group: 4, num: 173, before: "The", after: "of coral reefs concerns marine biologists.", root: "FRAGILE", answer: "FRAGILITY", exp: "Sau 'The' cần danh từ -> FRAGILITY (tính mong manh, dễ bị phá hủy)." },
+        { id: "S2-178", set: "set2", group: 4, num: 178, before: "We value", after: "in all financial reporting.", root: "TRANSPARENT", answer: "TRANSPARENCY", exp: "Sau động từ 'value' cần danh từ -> TRANSPARENCY (tính minh bạch)." },
+        { id: "S2-198", set: "set2", group: 4, num: 198, before: "The", after: "of the portfolio lowered overall risk.", root: "DIVERSIFY", answer: "DIVERSIFICATION", exp: "Sau 'The' cần danh từ -> DIVERSIFICATION (sự đa dạng hóa)." }
+      ]
+    };
+
+    // =========================================================================
+    // 2. STATE, STORAGE & GOOGLE SHEETS / CSV INTEGRATION
+    // =========================================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyOUIIRvHNFlzfi1ULU_3yYPrexNnLmwHMUCjkyUmH3TyB_n-5stTDU-kVZJT65uoPVA/exec";
+    const STORAGE_KEY = "wf_online_state_v1";
+    let state = {
+      name: "",
+      studentClass: "",
+      setChoice: "set1",
+      partChoice: "all",
+      activeTab: "all",
+      answers: {},
+      graded: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save localStorage", e);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      setTimeout(() => box.classList.add("hidden"), 3000);
+    }
+
+    function getActiveQuestions() {
+      let pool = [];
+      if (state.setChoice === "set1") pool = QUESTION_BANK.set1;
+      else if (state.setChoice === "set2") pool = QUESTION_BANK.set2;
+      else pool = [...QUESTION_BANK.set1, ...QUESTION_BANK.set2];
+
+      if (state.partChoice !== "all") {
+        pool = pool.filter(q => String(q.group) === String(state.partChoice));
+      }
+      return pool;
+    }
+
+    function buildResultPayload() {
+      const activeQs = getActiveQuestions();
+      let correctCount = 0;
+      const groupStats = { 1: { total: 0, wrong: 0 }, 2: { total: 0, wrong: 0 }, 3: { total: 0, wrong: 0 }, 4: { total: 0, wrong: 0 } };
+      const wrongList = [];
+
+      activeQs.forEach(q => {
+        groupStats[q.group].total++;
+        const userVal = (state.answers[q.id] || "").trim().toUpperCase();
+        if (userVal === q.answer) {
+          correctCount++;
+        } else {
+          groupStats[q.group].wrong++;
+          wrongList.push(`Câu ${q.num} (${q.root}: ${userVal || "TRỐNG"} -> ${q.answer})`);
+        }
+      });
+
+      const total = activeQs.length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      let maxWrongRate = -1;
+      let weakestGroups = [];
+      const breakdownArr = [];
+      [1, 2, 3, 4].forEach(g => {
+        if (groupStats[g].total > 0) {
+          const rate = groupStats[g].wrong / groupStats[g].total;
+          breakdownArr.push(`N${g}: sai ${groupStats[g].wrong}/${groupStats[g].total}`);
+          if (groupStats[g].wrong > 0 && rate >= maxWrongRate) {
+            if (rate > maxWrongRate) { maxWrongRate = rate; weakestGroups = [GROUP_INFO[g].short]; }
+            else { weakestGroups.push(GROUP_INFO[g].short); }
+          }
+        }
+      });
+
+      return {
+        name: state.name || "Chưa rõ",
+        className: state.studentClass || "",
+        setLabel: state.setChoice === "set1" ? "Set 1" : state.setChoice === "set2" ? "Set 2" : "Set 1 & 2",
+        score: correctCount,
+        total: total,
+        percent: percent + "%",
+        weakestGroup: weakestGroups.length ? weakestGroups.join(", ") : "Không sai",
+        groupBreakdown: breakdownArr.join(" | "),
+        wrongDetails: wrongList.join("; ")
+      };
+    }
+
+    async function submitToSheet() {
+      const btn = document.getElementById("btnSubmitSheet");
+      const statusEl = document.getElementById("sheetStatus");
+      const payload = buildResultPayload();
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = "Đang gửi kết quả lên Google Sheet...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (statusEl) statusEl.textContent = "Đã gửi kết quả thành công!";
+        showToast("Đã gửi kết quả về Google Sheet cho giáo viên!");
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Gửi thất bại. Bạn hãy bấm Tải CSV để nộp bài.";
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function downloadPersonalCSV() {
+      const d = buildResultPayload();
+      const headers = ["Họ và tên", "Lớp", "Bộ đề", "Điểm", "Tổng câu", "Tỷ lệ đúng", "Nhóm yếu nhất", "Số câu sai theo nhóm", "Danh sách câu sai"];
+      const row = [d.name, d.className, d.setLabel, d.score, d.total, d.percent, d.weakestGroup, d.groupBreakdown, d.wrongDetails];
+      const escapeCsv = (val) => `"${String(val).replace(/"/g, '""')}"`;
+      const csv = "\uFEFF" + headers.map(escapeCsv).join(",") + "\n" + row.map(escapeCsv).join(",");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `WordForm_${d.name.replace(/\s+/g, "_")}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderHeader() {
+      const info = document.getElementById("headerStudentInfo");
+      if (state.name) {
+        info.classList.remove("hidden");
+        info.classList.add("flex");
+        document.getElementById("headerName").textContent = state.name;
+        document.getElementById("headerClass").textContent = state.studentClass ? `Lớp: ${state.studentClass}` : "Học viên tự do";
+      } else {
+        info.classList.add("hidden");
+        info.classList.remove("flex");
+      }
+    }
+
+    function updateProgressCounts() {
+      const activeQs = getActiveQuestions();
+      const answered = activeQs.filter(q => (state.answers[q.id] || "").trim().length > 0).length;
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("totalCount").textContent = activeQs.length;
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("partTabs");
+      if (state.partChoice !== "all") {
+        tabsContainer.classList.add("hidden");
+        return;
+      }
+      tabsContainer.classList.remove("hidden");
+      document.querySelectorAll(".part-tab").forEach(btn => {
+        const tab = btn.dataset.tab;
+        if (tab === state.activeTab) {
+          btn.className = "part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer border bg-navy text-white border-navy";
+        } else {
+          btn.className = "part-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+        }
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsList");
+      container.innerHTML = "";
+
+      const activeQs = getActiveQuestions();
+      const visibleQs = state.activeTab === "all"
+        ? activeQs
+        : activeQs.filter(q => String(q.group) === String(state.activeTab));
+
+      const setLabel = state.setChoice === "set1" ? "SET 1" : state.setChoice === "set2" ? "SET 2" : "SET 1 & SET 2";
+      document.getElementById("badgeSet").textContent = setLabel;
+      document.getElementById("badgePart").textContent = state.partChoice === "all" ? "Tất cả các nhóm (1–4)" : GROUP_INFO[state.partChoice].short;
+      document.getElementById("badgeCount").textContent = `Tổng số: ${activeQs.length} câu`;
+
+      visibleQs.forEach((q, idx) => {
+        const userVal = (state.answers[q.id] || "").toUpperCase();
+        const isCorrect = state.graded && userVal.trim() === q.answer;
+        const isWrong = state.graded && !isCorrect;
+
+        const cardBorder = state.graded
+          ? isCorrect
+            ? "border-emerald-300 bg-emerald-50/40"
+            : "border-red-300 bg-red-50/40"
+          : "border-slate-200 bg-white";
+
+        const inputClass = state.graded
+          ? isCorrect
+            ? "border-emerald-500 bg-emerald-50 text-emerald-800"
+            : "border-red-500 bg-red-50 text-red-800"
+          : "border-slate-300 bg-slate-50 text-navy";
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 sm:p-5 shadow-sm transition print-break-inside-avoid ${cardBorder}`;
+
+        const setTag = state.setChoice === "both"
+          ? `<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold uppercase mr-1">${q.set === "set1" ? "Set 1" : "Set 2"}</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-navy text-white text-xs font-bold">Câu ${q.num}</span>
+              ${setTag}
+              <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${GROUP_INFO[q.group].short}</span>
+            </div>
+            ${state.graded
+              ? isCorrect
+                ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✓ ĐÚNG</span>`
+                : `<span class="text-xs font-bold text-red-700 bg-red-100 px-2.5 py-1 rounded-full">✗ SAI</span>`
+              : `<span class="text-[11px] text-slate-400">#${idx + 1}</span>`
+            }
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+            ${q.before}
+            <input
+              type="text"
+              data-qid="${q.id}"
+              value="${userVal}"
+              placeholder="ĐIỀN TỪ..."
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              ${state.graded ? "disabled" : ""}
+              class="word-input inline-block mx-1.5 my-1 px-3 py-1.5 w-44 sm:w-52 rounded-lg border-2 text-sm text-center ${inputClass}"
+            />
+            ${q.after}
+            <span class="inline-block ml-1.5 px-2 py-0.5 rounded-md bg-blue-50 text-navy border border-blue-200 text-xs sm:text-sm font-extrabold">(${q.root})</span>
+          </p>
+
+          ${state.graded ? `
+            <div class="mt-3 pt-3 border-t ${isCorrect ? "border-emerald-200" : "border-red-200"} text-xs sm:text-sm space-y-1">
+              ${isWrong ? `
+                <p class="text-red-700">
+                  <strong>Đáp án đúng:</strong>
+                  <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold tracking-wide ml-1">${q.answer}</span>
+                  ${userVal.trim() === "" ? `<span class="text-slate-500 ml-1">(Bạn đã bỏ trống)</span>` : ""}
+                </p>
+              ` : ""}
+              <p class="text-slate-700">
+                <strong class="text-navy">Giải thích:</strong> ${q.exp}
+              </p>
+            </div>
+          ` : ""}
+        `;
+
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".word-input").forEach(input => {
+        input.addEventListener("input", e => {
+          const pos = e.target.selectionStart;
+          const upper = e.target.value.toUpperCase();
+          e.target.value = upper;
+          try { e.target.setSelectionRange(pos, pos); } catch (_) {}
+          state.answers[e.target.dataset.qid] = upper;
+          saveState();
+          updateProgressCounts();
+        });
+      });
+
+      updateProgressCounts();
+      renderTabs();
+    }
+
+    function renderResults() {
+      const dashboard = document.getElementById("resultsDashboard");
+      if (!state.graded) {
+        dashboard.classList.add("hidden");
+        return;
+      }
+      dashboard.classList.remove("hidden");
+
+      const activeQs = getActiveQuestions();
+      let correctCount = 0;
+      const groupStats = {
+        1: { total: 0, wrong: 0 },
+        2: { total: 0, wrong: 0 },
+        3: { total: 0, wrong: 0 },
+        4: { total: 0, wrong: 0 }
+      };
+
+      activeQs.forEach(q => {
+        groupStats[q.group].total++;
+        const userVal = (state.answers[q.id] || "").trim().toUpperCase();
+        if (userVal === q.answer) {
+          correctCount++;
+        } else {
+          groupStats[q.group].wrong++;
+        }
+      });
+
+      const total = activeQs.length;
+      const wrongCount = total - correctCount;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      const setLabel = state.setChoice === "set1" ? "Set 1" : state.setChoice === "set2" ? "Set 2" : "Set 1 & Set 2";
+      document.getElementById("reportMeta").textContent = `Học sinh: ${state.name}${state.studentClass ? " • Lớp: " + state.studentClass : ""} • Đề: ${setLabel}`;
+      document.getElementById("kpiScore").textContent = `${correctCount}/${total}`;
+      document.getElementById("kpiPercent").textContent = `${percent}%`;
+      document.getElementById("kpiCorrect").textContent = correctCount;
+      document.getElementById("kpiWrong").textContent = wrongCount;
+      document.getElementById("accuracyLabel").textContent = `${percent}%`;
+
+      const bar = document.getElementById("accuracyBar");
+      bar.style.width = `${percent}%`;
+      bar.className = `h-full rounded-full transition-all duration-500 ${
+        percent >= 80 ? "bg-emerald-500" : percent >= 50 ? "bg-amber-500" : "bg-red-500"
+      }`;
+
+      const breakdownEl = document.getElementById("groupBreakdown");
+      breakdownEl.innerHTML = "";
+      let maxWrongRate = -1;
+      let weakestGroups = [];
+
+      [1, 2, 3, 4].forEach(g => {
+        const st = groupStats[g];
+        if (st.total === 0) return;
+        const wrongRate = st.wrong / st.total;
+        if (st.wrong > 0) {
+          if (wrongRate > maxWrongRate) {
+            maxWrongRate = wrongRate;
+            weakestGroups = [g];
+          } else if (Math.abs(wrongRate - maxWrongRate) < 0.001) {
+            weakestGroups.push(g);
+          }
+        }
+
+        const correctRate = Math.round(((st.total - st.wrong) / st.total) * 100);
+        const card = document.createElement("div");
+        card.className = `rounded-xl border p-4 ${st.wrong > 0 && wrongRate >= 0.4 ? "border-red-200 bg-red-50/60" : "border-slate-200 bg-slate-50"}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-800">${GROUP_INFO[g].name}</h4>
+            <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full ${st.wrong === 0 ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}">
+              Sai ${st.wrong}/${st.total}
+            </span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${correctRate >= 80 ? "bg-emerald-500" : correctRate >= 50 ? "bg-amber-500" : "bg-red-500"}" style="width: ${correctRate}%"></div>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1.5">Đúng: ${st.total - st.wrong}/${st.total} (${correctRate}%)</p>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      const conclusionEl = document.getElementById("conclusionContent");
+      if (wrongCount === 0) {
+        conclusionEl.innerHTML = `
+          <p class="font-semibold text-emerald-700">🎉 Xuất sắc! Bạn đã trả lời đúng 100% các câu hỏi.</p>
+          <p>Bạn nắm rất vững các quy tắc chuyển đổi từ loại ở tất cả các nhóm đã làm. Hãy thử chuyển sang Set khác hoặc nâng độ khó để rèn luyện thêm nhé!</p>
+        `;
+      } else {
+        const weakListHtml = weakestGroups.map(g => `
+          <li class="bg-white border border-blue-200 rounded-lg p-3">
+            <p class="font-bold text-navy">${GROUP_INFO[g].name} <span class="text-red-600">(Sai ${groupStats[g].wrong}/${groupStats[g].total} câu – ${Math.round((groupStats[g].wrong / groupStats[g].total) * 100)}%)</span></p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1"><strong>Gợi ý ôn tập:</strong> ${GROUP_INFO[g].tip}</p>
+          </li>
+        `).join("");
+
+        conclusionEl.innerHTML = `
+          <p>Dựa trên bài làm của <strong>${state.name}</strong>, bạn sai nhiều nhất ở <strong>${weakestGroups.length > 1 ? "các nhóm" : "nhóm"}</strong> sau:</p>
+          <ul class="space-y-2.5 mt-2">${weakListHtml}</ul>
+          <p class="text-xs text-slate-600 pt-1">💡 <em>Mẹo:</em> Xem lại các câu tô đỏ bên dưới, ghi chú từ gốc và đáp án đúng vào sổ tay, sau đó nhấn <strong>"Làm lại"</strong> để cải thiện điểm số.</p>
+        `;
+      }
+    }
+
+    function showScreen(screen) {
+      if (screen === "register") {
+        document.getElementById("screenRegister").classList.remove("hidden");
+        document.getElementById("screenQuiz").classList.add("hidden");
+      } else {
+        document.getElementById("screenRegister").classList.add("hidden");
+        document.getElementById("screenQuiz").classList.remove("hidden");
+      }
+      renderHeader();
+    }
+
+    function handleGrade() {
+      state.graded = true;
+      state.activeTab = "all";
+      const statusEl = document.getElementById("sheetStatus");
+      if (statusEl) statusEl.textContent = "";
+      saveState();
+      renderQuestions();
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã chấm bài xong! Hãy xem báo cáo lỗi sai ở đầu trang.");
+    }
+
+    function handleReset() {
+      const activeQs = getActiveQuestions();
+      activeQs.forEach(q => { delete state.answers[q.id]; });
+      state.graded = false;
+      saveState();
+      renderQuestions();
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã xóa đáp án để bạn làm lại.");
+    }
+
+    // =========================================================================
+    // 4. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.getElementById("registerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const nameVal = document.getElementById("inputName").value.trim();
+      const classVal = document.getElementById("inputClass").value.trim();
+      const errEl = document.getElementById("regError");
+
+      if (!nameVal) {
+        errEl.textContent = "Vui lòng nhập Họ và tên trước khi bắt đầu làm bài.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+
+      state.name = nameVal;
+      state.studentClass = classVal;
+      state.setChoice = document.getElementById("selectSet").value;
+      state.partChoice = document.getElementById("selectPart").value;
+      state.activeTab = "all";
+      state.graded = false;
+      saveState();
+
+      showScreen("quiz");
+      renderQuestions();
+      renderResults();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnChangeStudent").addEventListener("click", () => {
+      document.getElementById("inputName").value = state.name;
+      document.getElementById("inputClass").value = state.studentClass;
+      document.getElementById("selectSet").value = state.setChoice;
+      document.getElementById("selectPart").value = state.partChoice;
+      showScreen("register");
+    });
+
+    document.getElementById("btnSubmitTop").addEventListener("click", handleGrade);
+    document.getElementById("btnSubmitBottom").addEventListener("click", handleGrade);
+    document.getElementById("btnResetTop").addEventListener("click", handleReset);
+    document.getElementById("btnResetBottom").addEventListener("click", handleReset);
+    document.getElementById("btnResetReport").addEventListener("click", handleReset);
+
+    document.querySelectorAll(".part-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        renderQuestions();
+      });
+    });
+
+    // Boot
+    loadState();
+    if (state.name) {
+      showScreen("quiz");
+      renderQuestions();
+      renderResults();
+    } else {
+      showScreen("register");
+    }
+  </script>
+</body>
+</html>
